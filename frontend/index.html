@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Task Manager</h1>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <main>
+
+        <h2>My Tasks</h2>
+
+        <!-- TASK SUMMARY -->
+        <div class="task-summary">
+
+            <div class="summary-card">
+                <h3>Total Tasks</h3>
+                <p id="totalTasks">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Pending Tasks</h3>
+                <p id="pendingTasks">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Completed Tasks</h3>
+                <p id="completedTasks">0</p>
+            </div>
+
+        </div>
+
+        <!-- ADD TASK FORM -->
+        <section class="task-form">
+
+            <h2>Add New Task</h2>
+
+            <input
+                type="text"
+                id="taskTitle"
+                placeholder="Enter task title"
+            >
+
+            <textarea
+                id="taskDescription"
+                placeholder="Enter task description"
+            ></textarea>
+
+            <input
+                type="date"
+                id="taskDate"
+            >
+
+            <button onclick="addTask()">Add Task</button>
+
+        </section>
+
+        <!-- TASK LIST -->
+        <section class="task-list">
+
+            <h2>Task List</h2>
+
+            <!-- SEARCH TASKS -->
+            <div class="search-container">
+
+                <input
+                    type="text"
+                    id="searchTask"
+                    placeholder="Search tasks..."
+                    oninput="searchTasks()"
+                >
+
+            </div>
+
+            <!-- TASK FILTER -->
+            <div class="filter-container">
+
+                <button onclick="filterTasks('All')">
+                    All Tasks
+                </button>
+
+                <button onclick="filterTasks('Pending')">
+                    Pending
+                </button>
+
+                <button onclick="filterTasks('Completed')">
+                    Completed
+                </button>
+
+            </div>
+
+            <!-- DISPLAY TASKS -->
+            <div id="taskContainer"></div>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
