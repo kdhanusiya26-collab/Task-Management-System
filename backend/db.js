@@ -2,12 +2,11 @@
 const mysql = require("mysql2");
 
 const db = mysql.createConnection({
-    host: "localhost",
-    user: "root",
-    password: "PinkyQueen",
-    database: "task_management_db",
-    port: 3306,
-    allowPublicKeyRetrieval: true
+    host: process.env.DB_HOST || "localhost",
+    user: process.env.DB_USER || "root",
+    password: process.env.DB_PASSWORD || "",
+    database: process.env.DB_NAME || "task_management_db",
+    port: process.env.DB_PORT || 3306
 });
 
 db.connect((err) => {
